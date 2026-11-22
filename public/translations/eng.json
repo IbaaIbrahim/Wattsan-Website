@@ -103,7 +103,7 @@
 			"subtitle_compatible": "This accessory is compatible with the $1 series",
 			"description": "Unfortunately, this machine is temporarily unavailable for configuration."
 		},
-		"description": "Please leave a callback request, and our manager will advise you regarding the $1 machine.",
+		"description": "Please submit a request for a callback, and one of our managers will advise you on the machine you require.",
 		"fullname": {
 			"label": "Full Name",
 			"placeholder": "Enter your Full Name"

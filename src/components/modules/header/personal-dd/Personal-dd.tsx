@@ -16,7 +16,6 @@ import logOutImg from '@public/img/icons/log-out.svg'
 import mobileMenuIcon from '@public/img/icons/mobile-menu.svg'
 import notifImg from '@public/img/icons/notification.svg'
 import ordersImg from '@public/img/icons/orders.svg'
-import persOffersImf from '@public/img/icons/pers-offers.svg'
 import { authStore } from '@store/auth'
 import { modalsStore } from '@store/modals'
 import clsx from 'clsx'
@@ -125,22 +124,6 @@ const PersonalDd: FC<{
 										{translations.header.personal_dd.my_equipment}
 									</div>
 								</Link> */}
-								<Link
-									className={clsx(
-										styles.link,
-										pathname === PAGES.offers && styles.active
-									)}
-									href={PAGES.offers}
-								>
-									<Image
-										className={styles.icon}
-										src={persOffersImf}
-										alt=''
-									/>
-									<div className={styles.text}>
-										{translations.header.personal_dd.pers_offers}
-									</div>
-								</Link>
 								<Link
 									className={clsx(
 										styles.link,

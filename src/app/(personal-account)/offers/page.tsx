@@ -1,14 +1,6 @@
-import OffersView from '@components/modules/account/offers-view/OffersView'
-import { offersService } from '@services/offers.service'
+import { redirect } from 'next/navigation'
+import { PAGES } from '../../../config/pages.url.config'
 
-const Offers = async () => {
-	const offersInfo = await offersService.getOffers()
-
-	return (
-		<>
-			<OffersView offersInfo={offersInfo} />
-		</>
-	)
+export default function Offers() {
+	redirect(PAGES.account)
 }
-
-export default Offers

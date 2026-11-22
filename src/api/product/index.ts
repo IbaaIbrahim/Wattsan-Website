@@ -1818,6 +1818,16 @@ export const getFileManagerItem = async (id: string) => {
     }
 }
 
+/** Returns true for active, non-accessory machine products shown in the catalog. */
+export const isAvailableCatalogProduct = (product: any): boolean => {
+    if (!product) return false
+    if (product.isActive === false) return false
+    if (product.isAccessory === true) return false
+    const cleanName = String(product.name || '').trim()
+    if (/^accessory(\s+\d+)?$/i.test(cleanName)) return false
+    return true
+}
+
 export const formatProductModelName = (name: string): string => {
     if (!name) return ''
     const clean = name.trim()
@@ -1834,7 +1844,7 @@ export const formatProductModelName = (name: string): string => {
         '2060': '2000*6000 mm'
     }
     if (map[clean]) return map[clean]
-    if (clean.includes('*') || clean.includes('x') || clean.includes('X')) {
+    if (/\d\s*[*xX×]\s*\d/.test(clean)) {
         return clean.endsWith('mm') ? clean : `${clean} mm`
     }
     return clean
@@ -1868,7 +1878,7 @@ export const getSeries = async (categoryId?: string | number, forceRefresh = fal
 
     const promise = (async () => {
         try {
-            const query: Record<string, any> = { pageSize: 100 }
+            const query: Record<string, any> = { pageSize: 500 }
             if (categoryId) {
                 query.filter = `categoryId~eq~${categoryId}`
             }
@@ -1877,7 +1887,7 @@ export const getSeries = async (categoryId?: string | number, forceRefresh = fal
                 method: 'GET',
                 query
             })
-            const result = response?.data || []
+            const result = (response?.data || []).filter((s: any) => s && s.isActive !== false)
             seriesCacheMap.set(cacheKey, { data: result, timestamp: Date.now() })
             return result
         } catch (error) {
@@ -1939,9 +1949,9 @@ export const getAllProducts = async (forceRefresh = false) => {
             const response = await request({
                 url: `${API_URL}/Products/Read`,
                 method: 'GET',
-                // query: { pageSize: 200 }
+                query: { pageSize: 1000 }
             })
-            const result = response?.data || []
+            const result = (response?.data || []).filter(isAvailableCatalogProduct)
             allProductsCache = { data: result, timestamp: Date.now() }
             return result
         } catch (error) {

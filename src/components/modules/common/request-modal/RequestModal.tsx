@@ -53,8 +53,8 @@ const RequestModal = ({
 				weight='regular'
 			>
 				Unfortunately, this machine is temporarily unavailable for
-				configuration. Please leave a callback request, and our manager will
-				advise you regarding the M1 S machine.
+				configuration. Please submit a request for a callback, and one of our
+				managers will advise you on the machine you require.
 			</Typography>
 			<div>
 				<Input

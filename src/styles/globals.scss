@@ -168,3 +168,15 @@ main:has([class*="productPageNoMargin"]) {
 	margin: 0 !important;
 	padding: 0 !important;
 }
+
+html[data-embed='true'] {
+	body {
+		grid-template-rows: 1fr;
+	}
+
+	header[data-site-header],
+	footer[data-site-footer],
+	nav[data-mobile-nav] {
+		display: none !important;
+	}
+}

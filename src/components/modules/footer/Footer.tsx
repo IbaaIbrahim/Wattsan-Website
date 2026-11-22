@@ -8,7 +8,7 @@ import styles from './Footer.module.scss'
 
 export const Footer: FC = () => {
 	return (
-		<footer className={styles.footer}>
+		<footer className={styles.footer} data-site-footer='true'>
 			<div className={styles.container}>
 				<div className={styles.topGrid}>
 					<div className={styles.brandCol}>

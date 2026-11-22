@@ -31,3 +31,14 @@
     padding: 20px 20px 80px 20px;
   }
 }
+
+:global(html[data-embed='true']) .container {
+  height: 100vh;
+  height: 100dvh;
+
+  @media (max-width: 768px) {
+    .page {
+      padding: 20px;
+    }
+  }
+}

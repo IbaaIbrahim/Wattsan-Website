@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
 import Layout from '../components/layouts/Layout'
 import '../styles/globals.scss'
 import { ToastContainer } from 'react-toastify'
+import { EMBED_INIT_SCRIPT } from '@/utils/embed'
 
 export const metadata: Metadata = {
 	title: 'Wattsan'
@@ -24,8 +25,9 @@ export default function RootLayout({
 	children: ReactNode
 }>) {
 	return (
-		<html>
+		<html suppressHydrationWarning>
 			<head>
+				<script dangerouslySetInnerHTML={{ __html: EMBED_INIT_SCRIPT }} />
 				<meta
 					name='robots'
 					content='noindex, nofollow'

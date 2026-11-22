@@ -8,7 +8,6 @@ import DashIcon from '@public/img/icons/dash.svg'
 import EquipmentIcon from '@public/img/icons/equipment.svg'
 import LogOutIcon from '@public/img/icons/log-out.svg'
 import OrdersIcon from '@public/img/icons/orders.svg'
-import PersOffersIcon from '@public/img/icons/pers-offers.svg'
 import RightArrowIcon from '@public/img/icons/right-arrow.svg'
 import clsx from 'clsx'
 import Image from 'next/image'
@@ -40,11 +39,6 @@ const menuItems = [
 	// 	content: 'My equipment',
 	// 	href: PAGES.equipment
 	// },
-	{
-		icon: PersOffersIcon,
-		content: 'Personal offers',
-		href: PAGES.offers
-	},
 	{
 		icon: AccountIcon,
 		content: 'Account',

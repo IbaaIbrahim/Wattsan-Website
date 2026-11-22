@@ -10,3 +10,8 @@
 	grid-template-rows: 1fr;
 	overflow: hidden;
 }
+
+:global(html[data-embed='true']) .container {
+	height: 100vh;
+	height: 100dvh;
+}

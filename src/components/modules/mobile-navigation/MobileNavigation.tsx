@@ -39,7 +39,10 @@ const MobileNavigation: FC<{}> = () => {
 	const comparisonCount = isMounted ? totalComparisonCount : 0
 	const basketCount = isMounted ? basketPositions.length : 0
 
+	const isEmbedMode = uiStore.use.isEmbedMode()
+
 	if (
+		isEmbedMode ||
 		pathname === '/configurator' ||
 		pathname.includes('accessories') ||
 		pathname.includes('summary')
@@ -47,7 +50,7 @@ const MobileNavigation: FC<{}> = () => {
 		return null
 
 	return (
-		<nav className={styles.wrapper}>
+		<nav className={styles.wrapper} data-mobile-nav='true'>
 			<button
 				className={styles.button}
 				onClick={() => uiStore.set.isCatalogSidebarOpen(true)}

@@ -8,7 +8,6 @@ import closeIcon from '@public/img/icons/close.svg'
 import configImg from '@public/img/icons/config.svg'
 import logOutImg from '@public/img/icons/log-out.svg'
 import ordersImg from '@public/img/icons/orders.svg'
-import persOffersImf from '@public/img/icons/pers-offers.svg'
 import rightArrowIcon from '@public/img/icons/right-arrow.svg'
 import { authStore } from '@store/auth'
 import { logOut } from '@store/auth/actions'
@@ -107,15 +106,6 @@ const MenuSidebar: FC<{
 								)}
 							>
 								{translations.header.personal_dd.configurations}
-							</Link>
-							<Link
-								href={PAGES.offers}
-								className={clsx(
-									styles.menuSubtitle,
-									pathname === PAGES.offers && styles.active
-								)}
-							>
-								{translations.header.personal_dd.pers_offers}
 							</Link>
 							<div className={styles.divider} />
 						</>

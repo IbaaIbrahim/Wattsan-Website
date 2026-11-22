@@ -1,8 +1,9 @@
 .header {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    align-items: start;
     grid-gap: 24px;
-    padding: 0 40px;
+    padding: 40px;
 
     @media (max-width: 1200px) {
         grid-template-columns: auto;
@@ -10,20 +11,19 @@
     }
 
     @media (max-width: 768px) {
-        padding: 0 20px;
+        padding: 24px 20px 32px;
     }
 }
 
 .paragraph {
-    margin-top: 24px;
-    margin-bottom: 40px;
+    margin: 0 0 40px;
     max-width: 550px;
     font-size: 15px;
     font-weight: 400;
     line-height: 21px;
 
     @media (max-width: 768px) {
-        margin-bottom: 32px;
+        margin: 0 0 32px;
     }
 }
 
